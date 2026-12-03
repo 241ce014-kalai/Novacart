@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaCart | Online Shopping</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar">WELCOME TO NOVACART — FREE SHIPPING ON ORDERS OVER ₹999</div>
+<header>
+  <div class="head">
+    <div class="logo">nova<span>cart.</span></div>
+    <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products, brands and more..." aria-label="Search products"><button aria-label="Search">⌕</button></form>
+    <div class="head-actions"><button class="account" onclick="notify('Account sign-in can be connected in the next version.')">♙ Account</button><button onclick="openCart()">♧ Cart <span class="cart-count" id="cartCount">0</span></button></div>
+  </div>
+  <nav><a href="#home">Home</a><a href="#products" data-filter="All">All Products</a><a href="#products" data-filter="Electronics">Electronics</a><a href="#products" data-filter="Fashion">Fashion</a><a href="#products" data-filter="Home">Home & Living</a><a href="#products" data-filter="Beauty">Beauty</a></nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy"><div class="eyebrow">Your everyday shopping destination</div><h1>Good finds.<br>Better prices.</h1><p>Discover things you'll love, from everyday essentials to little upgrades that make life better.</p><button class="primary" onclick="document.querySelector('#products').scrollIntoView({behavior:'smooth'})">Explore products &nbsp; →</button></div>
+    <div class="hero-art" aria-hidden="true">🛍️</div>
+  </section>
+  <section class="benefits">
+    <div class="benefit"><div class="emoji">🚚</div><div><strong>Quick delivery</strong><small>Convenient doorstep shipping</small></div></div>
+    <div class="benefit"><div class="emoji">🔒</div><div><strong>Secure checkout</strong><small>Your details stay protected</small></div></div>
+    <div class="benefit"><div class="emoji">↩️</div><div><strong>Easy returns</strong><small>Simple return experience</small></div></div>
+    <div class="benefit"><div class="emoji">💬</div><div><strong>Helpful support</strong><small>Help when you need it</small></div></div>
+  </section>
+  <section id="products">
+    <div class="section-head"><div><h2>Popular right now</h2><p>Handpicked everyday favourites for you.</p></div><span id="resultCount" style="font-size:12px;color:#7a8293">8 products</span></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="All">All items</button><button class="filter" data-filter="Electronics">Electronics</button><button class="filter" data-filter="Fashion">Fashion</button><button class="filter" data-filter="Home">Home & Living</button><button class="filter" data-filter="Beauty">Beauty</button>
+    </div>
+    <div class="products" id="productGrid"></div>
+  </section>
+  <section class="promo"><div><h3>A little something for your next upgrade.</h3><p>Explore the collection and find your new favourite.</p></div><span aria-hidden="true">✨</span></section>
+</main>
+<footer><div class="foot"><span><strong style="color:#252b3e">novacart.</strong> &nbsp; A demo online shopping portal</span><span>Home &nbsp; · &nbsp; Products &nbsp; · &nbsp; Contact</span><span>© 2026 NovaCart. Demo storefront.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Your cart</h2><button class="close" onclick="closeCart()">✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><div class="total-line"><span>Total</span><span id="cartTotal">₹0</span></div><button class="checkout" onclick="checkout()">Continue to checkout →</button><p style="font-size:11px;color:#8991a0;text-align:center">Demo checkout — no real payment will be processed.</p></div></aside></div>
+
+
+
+
+<button id="novaChatLauncher" type="button" aria-label="Open customer support chat">💬 Chat with us</button>
+<section id="novaChatPanel" role="dialog" aria-label="NovaCart customer support chat" aria-modal="false">
+  <div class="nova-chat-head">
+    <div class="nova-chat-avatar">🛍️</div>
+    <div class="nova-chat-title"><strong>NovaCart Assistant</strong><small>Customer support · Usually replies instantly</small></div>
+    <button id="novaChatClose" type="button" aria-label="Close chat">✕</button>
+  </div>
+  <div id="novaChatMessages" aria-live="polite">
+    <div class="nova-msg bot">Hi there! 👋 Welcome to NovaCart. How can I help you today?</div>
+    <div class="nova-chat-quick">
+      <button type="button" data-chat="Show me products">🛍️ Find products</button>
+      <button type="button" data-chat="What is your shipping policy?">🚚 Shipping</button>
+      <button type="button" data-chat="How can I return an item?">↩️ Returns</button>
+      <button type="button" data-chat="I need help with an order">📦 Order help</button>
+    </div>
+  </div>
+  <form class="nova-chat-form" id="novaChatForm">
+    <input id="novaChatInput" type="text" placeholder="Type your question or request..." autocomplete="off" aria-label="Type your message" required>
+    <button id="novaChatSend" type="submit">Send</button>
+  </form>
+  <div class="nova-chat-note">Demo assistant · Sample orders only, not real shipments</div>
+</section>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
